@@ -2,12 +2,14 @@
 
 __version__ = "0.3.3"
 __all__ = ["ask_vision", "describe_image", "compare_images",
-           "get_vision_response_b64", "resolve_pinned", "VisionUnavailable"]
+           "get_vision_response_b64", "resolve_pinned", "VisionUnavailable",
+           "resolve_mmproj", "probe_mmproj", "ask_mmproj", "ask_mmproj_b64"]
 
 
 def __getattr__(name):
     # Lazy re-exports: importing the package stays free of urllib/ssl setup.
-    if name in ("get_vision_response_b64", "resolve_pinned", "VisionUnavailable"):
+    if name in ("get_vision_response_b64", "resolve_pinned", "VisionUnavailable",
+                "resolve_mmproj", "probe_mmproj", "ask_mmproj", "ask_mmproj_b64"):
         from awvision import vision
         return getattr(vision, name)
     raise AttributeError(f"module 'awvision' has no attribute {name!r}")
